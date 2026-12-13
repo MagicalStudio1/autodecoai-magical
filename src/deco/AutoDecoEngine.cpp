@@ -149,23 +149,36 @@ DecoBuildResult AutoDecoEngine::generate(
 int AutoDecoEngine::applyToEditor(EditorUI* ui, DecoBuildResult const& result) {
     if (!ui || !ui->m_editorLayer || result.serializedObjects.empty()) return 0;
 
-    auto* created = CCArray::create();
+    std::string batch;
     for (auto const& str : result.serializedObjects) {
-        if (auto* obj = ui->m_editorLayer->createObjectFromString(str)) {
-            created->addObject(obj);
-        }
+        if (str.empty()) continue;
+        batch += str;
+        batch.push_back(';');
     }
+    if (batch.empty()) return 0;
 
-    if (created->count() > 0) {
+    auto spawnBatch = [](auto* layer, gd::string const& data) -> CCArray* {
+        if constexpr (requires { layer->createObjectsFromString(data, true, false); }) {
+            return layer->createObjectsFromString(data, true, false);
+        } else if constexpr (requires { layer->createObjectsFromString(data, true); }) {
+            return layer->createObjectsFromString(data, true);
+        } else {
+            return layer->createObjectsFromString(data);
+        }
+    };
+
+    auto* created = spawnBatch(ui->m_editorLayer, gd::string(batch));
+    if (created && created->count() > 0) {
         auto* undo = UndoObject::createWithArray(created, UndoCommand::Paste);
         if (undo) {
             ui->m_editorLayer->m_undoObjects->addObject(undo);
         }
         ui->selectObjects(created, true);
         ui->updateButtons();
+        return static_cast<int>(created->count());
     }
 
-    return static_cast<int>(created->count());
+    return 0;
 }
 
 } // namespace autodeco
