@@ -7,7 +7,7 @@ namespace autodeco {
 
 AutoDecoPopup* AutoDecoPopup::create(EditorUI* editorUI) {
     auto* ret = new AutoDecoPopup();
-    if (ret && ret->initAnchored(380.f, 250.f, editorUI)) {
+    if (ret && ret->init(editorUI)) {
         ret->autorelease();
         return ret;
     }
@@ -15,7 +15,8 @@ AutoDecoPopup* AutoDecoPopup::create(EditorUI* editorUI) {
     return nullptr;
 }
 
-bool AutoDecoPopup::setup(EditorUI* editorUI) {
+bool AutoDecoPopup::init(EditorUI* editorUI) {
+    if (!Popup::init(380.f, 250.f)) return false;
     m_editorUI = editorUI;
     m_options.styleKey = Mod::get()->getSettingValue<std::string>("default-style");
     this->setTitle("AutoDeco AI (Geode 6.1.0)");

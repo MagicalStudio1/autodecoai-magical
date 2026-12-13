@@ -7,7 +7,7 @@
 
 namespace autodeco {
 
-class AutoDecoPopup : public geode::Popup<EditorUI*> {
+class AutoDecoPopup : public geode::Popup {
 protected:
     EditorUI* m_editorUI = nullptr;
     DecoOptions m_options;
@@ -15,7 +15,7 @@ protected:
     geode::TextInput* m_promptInput = nullptr;
     cocos2d::CCLabelBMFont* m_statusLabel = nullptr;
 
-    bool setup(EditorUI* editorUI) override;
+    bool init(EditorUI* editorUI);
     void onStyleButton(cocos2d::CCObject* sender);
     void onToggleSelectedOnly(cocos2d::CCObject* sender);
     void onToggleTriggers(cocos2d::CCObject* sender);

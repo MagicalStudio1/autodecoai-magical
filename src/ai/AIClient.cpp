@@ -43,22 +43,28 @@ void AIClient::requestPalette(AIRequestParams const& params, Callback cb) {
         "Style: " + params.styleKey + ". Layout: " + params.layoutSummaryJson +
         ". Prompt: " + params.prompt;
 
+    auto makeArray = [](std::initializer_list<matjson::Value> items) {
+        auto arr = matjson::Value::array();
+        for (auto const& item : items) arr.push(item);
+        return arr;
+    };
+
     web::WebRequest req;
     req.header("Content-Type", "application/json");
     if (params.provider != "gemini") {
         req.header("Authorization", "Bearer " + params.apiKey);
         matjson::Value body = matjson::makeObject({
             {"model", "gpt-4o-mini"},
-            {"messages", matjson::Value::array({
+            {"messages", makeArray({
                 matjson::makeObject({{"role", "user"}, {"content", instruction}})
             })}
         });
         req.bodyJSON(body);
     } else {
         matjson::Value body = matjson::makeObject({
-            {"contents", matjson::Value::array({
+            {"contents", makeArray({
                 matjson::makeObject({
-                    {"parts", matjson::Value::array({
+                    {"parts", makeArray({
                         matjson::makeObject({{"text", instruction}})
                     })}
                 })

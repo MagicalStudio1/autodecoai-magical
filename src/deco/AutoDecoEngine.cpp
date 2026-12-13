@@ -157,7 +157,7 @@ int AutoDecoEngine::applyToEditor(EditorUI* ui, DecoBuildResult const& result) {
     }
     if (batch.empty()) return 0;
 
-    auto spawnBatch = [](auto* layer, gd::string const& data) -> CCArray* {
+    auto spawnBatch = [](auto* layer, std::string const& data) -> CCArray* {
         if constexpr (requires { layer->createObjectsFromString(data, true, false); }) {
             return layer->createObjectsFromString(data, true, false);
         } else if constexpr (requires { layer->createObjectsFromString(data, true); }) {
@@ -167,7 +167,7 @@ int AutoDecoEngine::applyToEditor(EditorUI* ui, DecoBuildResult const& result) {
         }
     };
 
-    auto* created = spawnBatch(ui->m_editorLayer, gd::string(batch));
+    auto* created = spawnBatch(ui->m_editorLayer, batch);
     if (created && created->count() > 0) {
         auto* undo = UndoObject::createWithArray(created, UndoCommand::Paste);
         if (undo) {
