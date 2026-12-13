@@ -1,0 +1,45 @@
+{
+  "geode": "6.1.0",
+  "gd": {
+    "android": "2.2091",
+    "win": "2.2091"
+  },
+  "id": "autodeco.ai",
+  "name": "AutoDeco AI",
+  "version": "v1.0.0",
+  "developer": "AutoDecoTeam",
+  "description": "Hybrid AI auto-decoration engine for the Geometry Dash 2.209 Level Editor.",
+  "about": "about.md",
+  "repository": "https://github.com/your-name/AutoDecoAI",
+  "tags": [
+    "editor",
+    "utility",
+    "content"
+  ],
+  "settings": {
+    "default-style": {
+      "name": "Default Style",
+      "description": "Initial preset selected when opening the AutoDeco popup.",
+      "type": "string",
+      "default": "neon-glow"
+    },
+    "ai-provider": {
+      "name": "AI Provider",
+      "description": "gemini, openai, or custom",
+      "type": "string",
+      "default": "gemini"
+    },
+    "api-key": {
+      "name": "Cloud AI API Key",
+      "description": "Optional key for Gemini/OpenAI/Custom palette tuning. Leave empty for offline local mode.",
+      "type": "string",
+      "default": ""
+    },
+    "custom-endpoint": {
+      "name": "Custom Endpoint URL",
+      "description": "Optional OpenAI-compatible JSON endpoint when provider is set to custom.",
+      "type": "string",
+      "default": ""
+    }
+  }
+}
